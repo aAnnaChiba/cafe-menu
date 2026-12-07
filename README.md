@@ -182,16 +182,22 @@ A4縦サイズ向けの印刷レイアウトに対応しています（ロゴ・
 ローカルの Google Chrome / Chromium を使って A4 PDF を直接生成できます。
 
 ```bash
-npm run pdf                          # プロジェクト直下に menu.pdf を出力
+npm run pdf                          # メニュー一覧を menu.pdf に出力
 npm run pdf -- path/to/output.pdf    # 出力先パスを指定して出力
+npm run pdf:mat                      # コーヒー・紅茶置き用シートを menu-mat.pdf に出力
+npm run pdf:mat -- path/to/mat.pdf   # 出力先パスを指定して出力
 ```
 
-> Chrome / Chromium が標準以外の場所にある場合は、環境変数 `CHROME_PATH` で実行ファイルを指定してください。
+> - `npm run pdf:mat` は Coffee・Tea の各メニュー（`brews` がある場合は抽出法ごと）を 1品＝A4 1ページ（上側余白、下側に拡大したカード）として1つの複数ページ PDF にまとめます。
+> - Chrome / Chromium が標準以外の場所にある場合は、環境変数 `CHROME_PATH` で実行ファイルを指定してください。
 > 例: `CHROME_PATH="/path/to/chrome" npm run pdf`
 
 ### ブラウザから直接印刷／PDF保存する
 
-`npm run dev` で開いた画面（`http://localhost:5173`）で `Cmd+P`（Windows は `Ctrl+P`）を押すことでも、同じ A4 レイアウトで印刷・PDF保存できます。
+`npm run dev` で開いた画面で `Cmd+P`（Windows は `Ctrl+P`）を押すことでも、同じ A4 レイアウトで印刷・PDF保存できます。
+
+- 通常メニュー一覧: `http://localhost:5173/`
+- コーヒー・紅茶置き用レイアウト: `http://localhost:5173/?layout=mat`
 
 ---
 

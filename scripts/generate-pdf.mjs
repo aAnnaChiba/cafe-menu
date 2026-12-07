@@ -8,7 +8,18 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 
-const outputArg = process.argv[2]
+const args = process.argv.slice(2)
+let layout = ''
+let outputArg = ''
+
+for (const arg of args) {
+  if (arg.startsWith('--layout=')) {
+    layout = arg.slice('--layout='.length)
+  } else if (!arg.startsWith('-')) {
+    outputArg = arg
+  }
+}
+
 const outputPath = outputArg
   ? path.resolve(process.cwd(), outputArg)
   : path.resolve(rootDir, 'menu.pdf')
@@ -96,7 +107,8 @@ function runCommand(command, args) {
 async function main() {
   const chromePath = findChromePath()
   const port = await getFreePort()
-  const url = `http://127.0.0.1:${port}/`
+  const baseUrl = `http://127.0.0.1:${port}/`
+  const url = layout ? `${baseUrl}?layout=${encodeURIComponent(layout)}` : baseUrl
   const viteBin = path.resolve(rootDir, 'node_modules/vite/bin/vite.js')
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true })
@@ -110,7 +122,7 @@ async function main() {
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cafe-menu-pdf-'))
 
   try {
-    await waitForServer(url)
+    await waitForServer(baseUrl)
 
     await runCommand(chromePath, [
       '--headless=new',

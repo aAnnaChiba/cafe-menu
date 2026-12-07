@@ -481,6 +481,110 @@ body {
   display: none;
 }
 
+/* ===== コーヒー置き用マットレイアウト（?layout=mat） ===== */
+.mat-view {
+  min-height: 100vh;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.mat-page {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  padding: 12mm 12mm 14mm;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 18px rgba(91, 70, 54, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mat-page__card {
+  margin-top: auto;
+}
+
+/* 紙をテーブルに置いた状態でも読みやすいようカード内要素を拡大 */
+.mat-page .menu-card__image {
+  flex: 0 0 112px;
+  width: 112px;
+  margin: 18px 0 18px 18px;
+  border-radius: 8px;
+}
+
+.mat-page .menu-card__body {
+  padding: 18px 20px 20px;
+  gap: 16px;
+}
+
+.mat-page .menu-card__name {
+  font-size: 1.32rem;
+  line-height: 1.4;
+}
+
+.mat-page .menu-card__price {
+  font-size: 1.12rem;
+}
+
+.mat-page .menu-card__tags {
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.mat-page .tag {
+  font-size: 0.86rem;
+  padding: 4px 12px;
+}
+
+.mat-page .roast {
+  margin-top: 12px;
+  gap: 6px 12px;
+}
+
+.mat-page .roast__scale {
+  flex: 1 0 100%;
+}
+
+.mat-page .roast__caption {
+  font-size: 0.92rem;
+}
+
+.mat-page .roast__name {
+  font-size: 1.06rem;
+}
+
+.mat-page .roast__end {
+  font-size: 0.86rem;
+}
+
+.mat-page .roast__bar {
+  max-width: 220px;
+  height: 9px;
+}
+
+.mat-page .roast__marker {
+  width: 14px;
+  height: 14px;
+}
+
+.mat-page .menu-card__divider {
+  margin: 14px 0;
+}
+
+.mat-page .menu-card__desc {
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+.mat-page .flavor-chart {
+  width: 164px;
+  height: 164px;
+}
+
 /* ===== フッター ===== */
 .site-footer {
   text-align: center;
@@ -685,5 +789,29 @@ body {
     font-size: 0.78rem;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  /* コーヒー置き用マットレイアウトの印刷設定（1品＝A4 1ページ） */
+  .mat-view {
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    display: block;
+  }
+
+  .mat-page {
+    width: 100%;
+    min-height: 0;
+    height: 268mm;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .mat-page:not(:last-child) {
+    break-after: page;
+    page-break-after: always;
   }
 }
