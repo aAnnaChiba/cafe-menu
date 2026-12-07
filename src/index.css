@@ -81,6 +81,43 @@ body {
   background: rgba(150, 96, 53, 0.1);
 }
 
+.sidebar__actions {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.print-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--coffee);
+  border-radius: 8px;
+  background: var(--coffee);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.print-button:hover {
+  background: var(--coffee-dark);
+  border-color: var(--coffee-dark);
+}
+
+.print-button:focus-visible {
+  outline: 2px solid var(--coffee-dark);
+  outline-offset: 2px;
+}
+
 .content {
   flex: 1;
   min-width: 0;
@@ -88,8 +125,8 @@ body {
   padding: 28px 24px 0 0;
 }
 
-/* ===== スマホ：上部の横バーに切り替え ===== */
-@media (max-width: 720px) {
+/* ===== スマホ：上部の横バーに切り替え（画面表示のみ） ===== */
+@media screen and (max-width: 720px) {
   .app {
     flex-direction: column;
     gap: 0;
@@ -119,6 +156,20 @@ body {
     align-items: center;
     gap: 8px 16px;
     margin-top: 0;
+  }
+
+  .sidebar__actions {
+    margin-top: 0;
+    padding-top: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .print-button {
+    width: auto;
+    padding: 7px 12px;
+    font-size: 0.82rem;
   }
 
   .content {
@@ -476,6 +527,11 @@ body {
   display: block;
 }
 
+/* 印刷時専用の箇条書きリスト（通常画面では非表示） */
+.menu-print-list {
+  display: none;
+}
+
 /* ===== フッター ===== */
 .site-footer {
   text-align: center;
@@ -483,4 +539,202 @@ body {
   font-size: 0.85rem;
   padding-top: 24px;
   border-top: 1px solid var(--line);
+}
+
+/* ===== A4 印刷 / PDF出力用レイアウト ===== */
+@page {
+  size: A4 portrait;
+  margin: 12mm 12mm 14mm;
+  @top-left { content: ""; }
+  @top-center { content: ""; }
+  @top-right { content: ""; }
+  @bottom-left { content: ""; }
+  @bottom-center { content: ""; }
+  @bottom-right { content: ""; }
+}
+
+@media print {
+  :root,
+  body {
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app {
+    display: block;
+    padding: 0;
+    gap: 0;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .menu-section {
+    margin-bottom: 18px;
+  }
+
+  .menu-section__title {
+    font-size: 1.15rem;
+    padding-left: 10px;
+    border-left-width: 4px;
+    margin: 0 0 10px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .menu-section__grid {
+    gap: 10px;
+  }
+
+  /* テキスト中心のセクションはA4横幅を活かして2カラム配置 */
+  .menu-section__grid--compact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Sweets セクションは印刷時のみアイテム名のみのリストに切り替え */
+  .menu-section--print-list .menu-section__grid {
+    display: none;
+  }
+
+  .menu-print-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 2px 0 0 14px;
+    list-style: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .menu-print-list__item {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--coffee-dark);
+    line-height: 1.5;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .menu-card,
+  .bean-group,
+  .brew-card {
+    box-shadow: none;
+    border-radius: 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .menu-card__image {
+    flex: 0 0 88px;
+    width: 88px;
+    margin: 12px 0 12px 12px;
+    border-radius: 6px;
+  }
+
+  .menu-card__body {
+    flex-direction: row;
+    padding: 10px 14px 12px;
+    gap: 14px;
+  }
+
+  .menu-card__name {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .menu-card__name a,
+  .bean-group__name a {
+    text-decoration: none;
+  }
+
+  .menu-card__tags {
+    margin-top: 6px;
+    gap: 5px;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+  }
+
+  .roast {
+    margin-top: 8px;
+    gap: 4px 10px;
+  }
+
+  .roast__caption {
+    font-size: 0.75rem;
+  }
+
+  .roast__name {
+    font-size: 0.88rem;
+  }
+
+  .roast__end {
+    font-size: 0.72rem;
+  }
+
+  .roast__bar {
+    max-width: 160px;
+    height: 7px;
+  }
+
+  .roast__marker {
+    width: 11px;
+    height: 11px;
+  }
+
+  .menu-card__divider {
+    margin: 8px 0;
+  }
+
+  .menu-card__desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .flavor-chart {
+    width: 126px;
+    height: 126px;
+  }
+
+  .bean-group {
+    padding: 12px 14px;
+  }
+
+  .bean-group__header {
+    gap: 12px;
+  }
+
+  .bean-group__image {
+    flex: 0 0 88px;
+    width: 88px;
+  }
+
+  .bean-group__name {
+    font-size: 1.05rem;
+  }
+
+  .bean-group__brews {
+    margin-top: 10px;
+    padding-top: 10px;
+    gap: 10px;
+  }
+
+  .site-footer {
+    margin-top: 8px;
+    padding-top: 10px;
+    font-size: 0.78rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
