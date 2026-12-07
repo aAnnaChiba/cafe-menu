@@ -4,22 +4,20 @@ import net from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 
-const args = process.argv.slice(2)
-let layout = ''
-let outputArg = ''
+const { values, positionals } = parseArgs({
+  options: {
+    layout: { type: 'string', default: '' },
+  },
+  allowPositionals: true,
+})
 
-for (const arg of args) {
-  if (arg.startsWith('--layout=')) {
-    layout = arg.slice('--layout='.length)
-  } else if (!arg.startsWith('-')) {
-    outputArg = arg
-  }
-}
-
+const layout = values.layout
+const outputArg = positionals.at(-1)
 const outputPath = outputArg
   ? path.resolve(process.cwd(), outputArg)
   : path.resolve(rootDir, 'menu.pdf')
