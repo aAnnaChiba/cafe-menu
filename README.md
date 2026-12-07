@@ -173,7 +173,29 @@ npm run preview  # ビルド結果を確認
 
 ---
 
-## 3. 公開方法（GitHub Pages）
+## 3. A4印刷・PDF出力方法
+
+A4縦サイズ向けの印刷レイアウトに対応しています（ロゴ・ブラウザの日付/URL等は非表示になり、`Sweets` 欄は商品名のみの縦並びリストになります）。
+
+### コマンドで PDF ファイルを生成する
+
+ローカルの Google Chrome / Chromium を使って A4 PDF を直接生成できます。
+
+```bash
+npm run pdf                          # プロジェクト直下に menu.pdf を出力
+npm run pdf -- path/to/output.pdf    # 出力先パスを指定して出力
+```
+
+> Chrome / Chromium が標準以外の場所にある場合は、環境変数 `CHROME_PATH` で実行ファイルを指定してください。
+> 例: `CHROME_PATH="/path/to/chrome" npm run pdf`
+
+### ブラウザから直接印刷／PDF保存する
+
+`npm run dev` で開いた画面（`http://localhost:5173`）で `Cmd+P`（Windows は `Ctrl+P`）を押すことでも、同じ A4 レイアウトで印刷・PDF保存できます。
+
+---
+
+## 4. 公開方法（GitHub Pages）
 
 1. このプロジェクトを GitHub のリポジトリに push する
 2. リポジトリの **Settings → Pages** で、**Source** を **GitHub Actions** に設定する
