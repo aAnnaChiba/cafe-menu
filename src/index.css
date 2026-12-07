@@ -81,43 +81,6 @@ body {
   background: rgba(150, 96, 53, 0.1);
 }
 
-.sidebar__actions {
-  margin-top: auto;
-  padding-top: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-}
-
-.print-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--coffee);
-  border-radius: 8px;
-  background: var(--coffee);
-  color: #ffffff;
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-
-.print-button:hover {
-  background: var(--coffee-dark);
-  border-color: var(--coffee-dark);
-}
-
-.print-button:focus-visible {
-  outline: 2px solid var(--coffee-dark);
-  outline-offset: 2px;
-}
-
 .content {
   flex: 1;
   min-width: 0;
@@ -156,20 +119,6 @@ body {
     align-items: center;
     gap: 8px 16px;
     margin-top: 0;
-  }
-
-  .sidebar__actions {
-    margin-top: 0;
-    padding-top: 0;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .print-button {
-    width: auto;
-    padding: 7px 12px;
-    font-size: 0.82rem;
   }
 
   .content {
