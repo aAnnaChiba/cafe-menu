@@ -1,10 +1,10 @@
-import type { MenuItem } from '../types'
-import FlavorChart from './FlavorChart'
-import BrewIcon from './BrewIcon'
-import RoastLevel from './RoastLevel'
+import type { MenuItem } from "../types";
+import FlavorChart from "./FlavorChart";
+import BrewIcon from "./BrewIcon";
+import RoastLevel from "./RoastLevel";
 
 interface Props {
-  item: MenuItem
+  item: MenuItem;
 }
 
 // 1つのメニューを表すカード（タグ強調デザイン）。
@@ -12,7 +12,7 @@ interface Props {
 // 区切り線をはさんで説明文・味覚チャートを表示します。
 // 任意項目は menu.json に値があるときだけ表示されます。
 function MenuItemCard({ item }: Props) {
-  const hasTags = item.origin || item.brewMethod || item.grind
+  const hasTags = item.origin || item.brewMethod || item.grind;
 
   return (
     <article className="menu-card">
@@ -22,42 +22,49 @@ function MenuItemCard({ item }: Props) {
 
       <div className="menu-card__body">
         <div className="menu-card__main">
-        <div className="menu-card__head">
-          <h3 className="menu-card__name">
-            {item.link ? (
-              <a href={item.link} target="_blank" rel="noreferrer">
-                {item.name}
-              </a>
-            ) : (
-              item.name
-            )}
-            {item.temperature?.map((t) => (
-              <span key={t} className={`tag tag--temp tag--temp-${t.toLowerCase()}`}>
-                {t}
-              </span>
-            ))}
-          </h3>
-          {typeof item.price === 'number' && (
-            <span className="menu-card__price">¥{item.price.toLocaleString()}</span>
-          )}
-        </div>
-
-        {hasTags && (
-          <div className="menu-card__tags">
-            {item.origin && (
-              <span className="tag tag--origin">{item.origin}</span>
-            )}
-            {item.brewMethod && (
-              <span className="tag tag--brew">
-                <BrewIcon method={item.brewMethod} />
-                {item.brewMethod}
+          <div className="menu-card__head">
+            <h3 className="menu-card__name">
+              {item.link ? (
+                <a href={item.link} target="_blank" rel="noreferrer">
+                  {item.name}
+                </a>
+              ) : (
+                item.name
+              )}
+              {item.temperature?.map((t) => (
+                <span
+                  key={t}
+                  className={`tag tag--temp tag--temp-${t.toLowerCase()}`}
+                >
+                  {t}
+                </span>
+              ))}
+            </h3>
+            {typeof item.price === "number" && (
+              <span className="menu-card__price">
+                ¥{item.price.toLocaleString()}
               </span>
             )}
-            {item.grind && <span className="tag tag--brew">{item.grind}</span>}
           </div>
-        )}
 
-        {item.roast && <RoastLevel roast={item.roast} />}
+          {hasTags && (
+            <div className="menu-card__tags">
+              {item.origin && (
+                <span className="tag tag--origin">{item.origin}</span>
+              )}
+              {item.brewMethod && (
+                <span className="tag tag--brew">
+                  <BrewIcon method={item.brewMethod} />
+                  {item.brewMethod}
+                </span>
+              )}
+              {item.grind && (
+                <span className="tag tag--brew">{item.grind}</span>
+              )}
+            </div>
+          )}
+
+          {item.roast && <RoastLevel roast={item.roast} />}
 
           <hr className="menu-card__divider" />
 
@@ -71,7 +78,7 @@ function MenuItemCard({ item }: Props) {
         )}
       </div>
     </article>
-  )
+  );
 }
 
-export default MenuItemCard
+export default MenuItemCard;
