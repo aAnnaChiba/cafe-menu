@@ -7,8 +7,9 @@
   --text: #3a2f26;
   --muted: #8a7a6a;
 
-  font-family: "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial,
-    "Yu Gothic", Meiryo, sans-serif;
+  font-family:
+    "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial, "Yu Gothic", Meiryo,
+    sans-serif;
   color: var(--text);
 }
 
@@ -598,12 +599,24 @@ body {
 @page {
   size: A4 portrait;
   margin: 12mm 12mm 14mm;
-  @top-left { content: ""; }
-  @top-center { content: ""; }
-  @top-right { content: ""; }
-  @bottom-left { content: ""; }
-  @bottom-center { content: ""; }
-  @bottom-right { content: ""; }
+  @top-left {
+    content: "";
+  }
+  @top-center {
+    content: "";
+  }
+  @top-right {
+    content: "";
+  }
+  @bottom-left {
+    content: "";
+  }
+  @bottom-center {
+    content: "";
+  }
+  @bottom-right {
+    content: "";
+  }
 }
 
 @media print {

@@ -1,17 +1,17 @@
-import menuData from './data/menu.json'
-import type { Menu } from './types'
-import MenuSection from './components/MenuSection'
-import DrinkMatView from './components/DrinkMatView'
+import menuData from "./data/menu.json";
+import type { Menu } from "./types";
+import MenuSection from "./components/MenuSection";
+import DrinkMatView from "./components/DrinkMatView";
 
 // menu.json を Menu 型として読み込み。構造が型に合わなければ型エラーになります。
-const menu = menuData as Menu
+const menu = menuData as Menu;
 
 function App() {
   const isMatLayout =
-    new URLSearchParams(window.location.search).get('layout') === 'mat'
+    new URLSearchParams(window.location.search).get("layout") === "mat";
 
   if (isMatLayout) {
-    return <DrinkMatView menu={menu} />
+    return <DrinkMatView menu={menu} />;
   }
 
   return (
@@ -47,7 +47,7 @@ function App() {
         </footer>
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
