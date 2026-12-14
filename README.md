@@ -173,7 +173,35 @@ npm run preview  # ビルド結果を確認
 
 ---
 
-## 3. 公開方法（GitHub Pages）
+## 3. A4印刷・PDF出力方法
+
+A4縦サイズ向けの印刷レイアウトに対応しています（ロゴ・ブラウザの日付/URL等は非表示になり、`Sweets` 欄は商品名のみの縦並びリストになります）。
+
+### コマンドで PDF ファイルを生成する
+
+ローカルの Google Chrome / Chromium を使って A4 PDF を直接生成できます。
+
+```bash
+npm run pdf                          # メニュー一覧を menu.pdf に出力
+npm run pdf -- path/to/output.pdf    # 出力先パスを指定して出力
+npm run pdf:mat                      # コーヒー・紅茶置き用シートを menu-mat.pdf に出力
+npm run pdf:mat -- path/to/mat.pdf   # 出力先パスを指定して出力
+```
+
+> - `npm run pdf:mat` は Coffee・Tea の各メニュー（`brews` がある場合は抽出法ごと）を 1品＝A4 1ページ（上側余白、下側に拡大したカード）として1つの複数ページ PDF にまとめます。
+> - Chrome / Chromium が標準以外の場所にある場合は、環境変数 `CHROME_PATH` で実行ファイルを指定してください。
+> 例: `CHROME_PATH="/path/to/chrome" npm run pdf`
+
+### ブラウザから直接印刷／PDF保存する
+
+`npm run dev` で開いた画面で `Cmd+P`（Windows は `Ctrl+P`）を押すことでも、同じ A4 レイアウトで印刷・PDF保存できます。
+
+- 通常メニュー一覧: `http://localhost:5173/`
+- コーヒー・紅茶置き用レイアウト: `http://localhost:5173/?layout=mat`
+
+---
+
+## 4. 公開方法（GitHub Pages）
 
 1. このプロジェクトを GitHub のリポジトリに push する
 2. リポジトリの **Settings → Pages** で、**Source** を **GitHub Actions** に設定する

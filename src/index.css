@@ -7,8 +7,9 @@
   --text: #3a2f26;
   --muted: #8a7a6a;
 
-  font-family: "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial,
-    "Yu Gothic", Meiryo, sans-serif;
+  font-family:
+    "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial, "Yu Gothic", Meiryo,
+    sans-serif;
   color: var(--text);
 }
 
@@ -88,8 +89,8 @@ body {
   padding: 28px 24px 0 0;
 }
 
-/* ===== スマホ：上部の横バーに切り替え ===== */
-@media (max-width: 720px) {
+/* ===== スマホ：上部の横バーに切り替え（画面表示のみ） ===== */
+@media screen and (max-width: 720px) {
   .app {
     flex-direction: column;
     gap: 0;
@@ -476,6 +477,115 @@ body {
   display: block;
 }
 
+/* 印刷時専用の箇条書きリスト（通常画面では非表示） */
+.menu-print-list {
+  display: none;
+}
+
+/* ===== コーヒー置き用マットレイアウト（?layout=mat） ===== */
+.mat-view {
+  min-height: 100vh;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.mat-page {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  padding: 12mm 12mm 14mm;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 18px rgba(91, 70, 54, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mat-page__card {
+  margin-top: auto;
+}
+
+/* 紙をテーブルに置いた状態でも読みやすいようカード内要素を拡大 */
+.mat-page .menu-card__image {
+  flex: 0 0 112px;
+  width: 112px;
+  margin: 18px 0 18px 18px;
+  border-radius: 8px;
+}
+
+.mat-page .menu-card__body {
+  padding: 18px 20px 20px;
+  gap: 16px;
+}
+
+.mat-page .menu-card__name {
+  font-size: 1.32rem;
+  line-height: 1.4;
+}
+
+.mat-page .menu-card__price {
+  font-size: 1.12rem;
+}
+
+.mat-page .menu-card__tags {
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.mat-page .tag {
+  font-size: 0.86rem;
+  padding: 4px 12px;
+}
+
+.mat-page .roast {
+  margin-top: 12px;
+  gap: 6px 12px;
+}
+
+.mat-page .roast__scale {
+  flex: 1 0 100%;
+}
+
+.mat-page .roast__caption {
+  font-size: 0.92rem;
+}
+
+.mat-page .roast__name {
+  font-size: 1.06rem;
+}
+
+.mat-page .roast__end {
+  font-size: 0.86rem;
+}
+
+.mat-page .roast__bar {
+  max-width: 220px;
+  height: 9px;
+}
+
+.mat-page .roast__marker {
+  width: 14px;
+  height: 14px;
+}
+
+.mat-page .menu-card__divider {
+  margin: 14px 0;
+}
+
+.mat-page .menu-card__desc {
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+.mat-page .flavor-chart {
+  width: 164px;
+  height: 164px;
+}
+
 /* ===== フッター ===== */
 .site-footer {
   text-align: center;
@@ -483,4 +593,238 @@ body {
   font-size: 0.85rem;
   padding-top: 24px;
   border-top: 1px solid var(--line);
+}
+
+/* ===== A4 印刷 / PDF出力用レイアウト ===== */
+@page {
+  size: A4 portrait;
+  margin: 12mm 12mm 14mm;
+  @top-left {
+    content: "";
+  }
+  @top-center {
+    content: "";
+  }
+  @top-right {
+    content: "";
+  }
+  @bottom-left {
+    content: "";
+  }
+  @bottom-center {
+    content: "";
+  }
+  @bottom-right {
+    content: "";
+  }
+}
+
+@media print {
+  :root,
+  body {
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app {
+    display: block;
+    padding: 0;
+    gap: 0;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .menu-section {
+    margin-bottom: 18px;
+  }
+
+  .menu-section__title {
+    font-size: 1.15rem;
+    padding-left: 10px;
+    border-left-width: 4px;
+    margin: 0 0 10px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .menu-section__grid {
+    gap: 10px;
+  }
+
+  /* テキスト中心のセクションはA4横幅を活かして2カラム配置 */
+  .menu-section__grid--compact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Sweets セクションは印刷時のみアイテム名のみのリストに切り替え */
+  .menu-section--print-list .menu-section__grid {
+    display: none;
+  }
+
+  .menu-print-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 2px 0 0 14px;
+    list-style: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .menu-print-list__item {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--coffee-dark);
+    line-height: 1.5;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .menu-card,
+  .bean-group,
+  .brew-card {
+    box-shadow: none;
+    border-radius: 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .menu-card__image {
+    flex: 0 0 88px;
+    width: 88px;
+    margin: 12px 0 12px 12px;
+    border-radius: 6px;
+  }
+
+  .menu-card__body {
+    flex-direction: row;
+    padding: 10px 14px 12px;
+    gap: 14px;
+  }
+
+  .menu-card__name {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .menu-card__name a,
+  .bean-group__name a {
+    text-decoration: none;
+  }
+
+  .menu-card__tags {
+    margin-top: 6px;
+    gap: 5px;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+  }
+
+  .roast {
+    margin-top: 8px;
+    gap: 4px 10px;
+  }
+
+  .roast__caption {
+    font-size: 0.75rem;
+  }
+
+  .roast__name {
+    font-size: 0.88rem;
+  }
+
+  .roast__end {
+    font-size: 0.72rem;
+  }
+
+  .roast__bar {
+    max-width: 160px;
+    height: 7px;
+  }
+
+  .roast__marker {
+    width: 11px;
+    height: 11px;
+  }
+
+  .menu-card__divider {
+    margin: 8px 0;
+  }
+
+  .menu-card__desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .flavor-chart {
+    width: 126px;
+    height: 126px;
+  }
+
+  .bean-group {
+    padding: 12px 14px;
+  }
+
+  .bean-group__header {
+    gap: 12px;
+  }
+
+  .bean-group__image {
+    flex: 0 0 88px;
+    width: 88px;
+  }
+
+  .bean-group__name {
+    font-size: 1.05rem;
+  }
+
+  .bean-group__brews {
+    margin-top: 10px;
+    padding-top: 10px;
+    gap: 10px;
+  }
+
+  .site-footer {
+    margin-top: 8px;
+    padding-top: 10px;
+    font-size: 0.78rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* コーヒー置き用マットレイアウトの印刷設定（1品＝A4 1ページ） */
+  .mat-view {
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    display: block;
+  }
+
+  .mat-page {
+    width: 100%;
+    min-height: 0;
+    height: 268mm;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .mat-page:not(:last-child) {
+    break-after: page;
+    page-break-after: always;
+  }
 }
