@@ -10,7 +10,7 @@
           "link": "https://fuji100kka.com/products/coffeebeans-laranhal",
           "image": "images/coffeebeans-laranhal.jpg",
           "origin": "🇧🇷 ブラジル",
-          "roast": "当店推奨焙煎",
+          "roast": "推奨焙煎",
           "brewMethod": "ドリップ",
           "grind": "中挽き",
           "temperature": ["HOT"],
@@ -28,7 +28,7 @@
           "link": "https://fuji100kka.com/products/coffeebeans-vanillalemonade",
           "image": "images/coffeebeans-vanillalemonade.jpg",
           "origin": "🇳🇮 ニカラグア",
-          "roast": "当店推奨焙煎",
+          "roast": "推奨焙煎",
           "brewMethod": "ドリップ",
           "grind": "中挽き",
           "temperature": ["HOT"],
@@ -48,16 +48,18 @@
       "name": "Tea",
       "items": [
         {
-          "name": "阿里山高山烏龍茶",
-          "temperature": ["HOT"],
-          "description": "台湾・阿里山の高地で育った高山烏龍茶。花のような甘い香りと、まろやかでやさしい口当たり。"
-        },
-        {
           "name": "美らかーぎー",
           "link": "https://www.lupicia.com/shop/g/g13109222/",
           "image": "images/churakagi.jpg",
-          "temperature": ["ICE"],
+          "temperature": ["HOT"],
           "description": "沖縄の方言「美人さん」をイメージし、アセロラの甘酸っぱい香りをのせたルイボス。さわやかな「沖縄美人」を甘酸っぱく紅く美しいアセロラのイメージで表現しました。"
+        },
+        {
+          "name": "琉球トロピカル",
+          "link": "https://www.lupicia.com/shop/g/g13105624/",
+          "image": "images/ryukyu-tropical.jpg",
+          "temperature": ["ICE"],
+          "description": "沖縄をイメージした、パイナップルやマンゴーが華やかに香るトロピカルフルーツの紅茶。ジューシーな甘酸っぱさを、まろやかなお茶の甘みが引き立てる。"
         }
       ]
     },
@@ -66,24 +68,12 @@
       "name": "Sweets",
       "items": [
         {
-          "name": "ブルボン ミルネージュ",
-          "description": "ふんわり焼きあげたケーキ生地にミルククリームをサンドし、ホワイトチョコレートで包み込みました。クリーミーなパウダーで飾った冬の季節のケーキです。"
+          "name": "ビアードパパ パリブレスト",
+          "description": "アーモンドプードルが練りこまれたリッチな生地。パリ生まれのおしゃれなリングシューです。数量限定なのでお早めに！"
         },
         {
-          "name": "ブルボン エリーゼ北海道ミルク",
-          "description": "サクッと軽い歯ざわりのウエハースでやわらかくまろやかなミルククリームを包み込みました。"
-        },
-        {
-          "name": "ブルボン ホワイトロリータ",
-          "description": "サックリとしたスティック状のクッキーを甘みをおさえたホワイトクリームで包み込みました。ミルク風味の上品な味わいをお楽しみください。"
-        },
-        {
-          "name": "明治 チョコレート効果カカオ72%",
-          "description": "カカオ分72%の本格的なビターチョコレートです。カカオの華やかな香りとコク、そして上質な苦みが特徴です。"
-        },
-        {
-          "name": "明治 チョコレート効果カカオ86%",
-          "description": "カカオ分86%の本格ビターチョコレートです。カカオの力強い香りとコクのある苦みが特徴です。"
+          "name": "パイナップルケーキ",
+          "description": "台湾発祥の伝統的な焼き菓子。磯部さんからのお土産です。"
         }
       ]
     }
